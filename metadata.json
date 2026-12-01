@@ -1,0 +1,6 @@
+{
+  "name": "V Travel & Tours Skardu",
+  "description": "Licensed tour operator and airline ticketing agency in Skardu, Gilgit-Baltistan. Book domestic & international flights, Skardu & Deosai tour packages, and real-time flight assistance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
