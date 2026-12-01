@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Calendar, Check, ChevronDown, ChevronUp, MapPin, MessageCircle, Users } from 'lucide-react';
+import { Calendar, Check, ChevronDown, ChevronUp, MapPin, Users } from 'lucide-react';
+import { WhatsAppIcon } from '../components/BrandIcons';
 import { Navbar } from '../components/Navbar';
 import { useApp } from '../context/AppContext';
 import { ASSETS, CURRENCIES, TOUR_PACKAGES, type CurrencyCode } from '../data/travelData';
@@ -178,7 +179,7 @@ export function PackagesPage() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[#1B7031] text-[#1B7031] hover:bg-[#E9F5D8] text-xs font-semibold transition-colors"
                       >
-                        <MessageCircle className="h-4 w-4" />
+                        <WhatsAppIcon className="h-4 w-4" />
                         WhatsApp
                       </a>
 

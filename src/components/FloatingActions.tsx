@@ -1,38 +1,20 @@
-import { Bell, Bot, MessageCircle } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { buildWhatsAppBookingLink } from '../services/flightProvider';
+import { TravelAgentIcon, WhatsAppIcon } from './BrandIcons';
 
 export function FloatingActions() {
-  const { setAssistantOpen, setAlertsOpen, unreadAlerts, markAlertsRead } = useApp();
+  const { setAssistantOpen } = useApp();
 
   return (
-    <div className="fixed bottom-4 right-4 z-40 flex items-center gap-2">
-      <button
-        type="button"
-        onClick={() => {
-          markAlertsRead();
-          setAlertsOpen(true);
-        }}
-        aria-label="Open flight status notifications"
-        className="relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-white text-[#0E1F14] border border-[#D4DFD5] shadow-lg hover:bg-[#F3F6F3] text-xs font-semibold transition-colors cursor-pointer"
-      >
-        <Bell className="h-4 w-4 text-[#1B7031]" />
-        <span className="hidden sm:inline">Flight Alerts</span>
-        {unreadAlerts > 0 && (
-          <span className="font-mono-tabular text-[11px] font-bold text-[#1B7031]">
-            ({unreadAlerts})
-          </span>
-        )}
-      </button>
-
+    <div className="fixed bottom-4 right-4 z-40 flex items-center gap-2.5">
       <button
         type="button"
         onClick={() => setAssistantOpen(true)}
-        aria-label="Open AI travel assistant"
-        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0E1F14] text-white shadow-lg hover:bg-[#1B7031] text-xs font-semibold transition-colors cursor-pointer"
+        title="Chat with Travel Agent"
+        aria-label="Chat with Travel Agent"
+        className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-[#0E1F14] text-[#8CC63F] border-2 border-[#8CC63F]/60 shadow-xl hover:bg-[#1B7031] hover:text-white transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
       >
-        <Bot className="h-4 w-4 text-[#8CC63F]" />
-        <span className="hidden sm:inline">Travel AI</span>
+        <TravelAgentIcon className="h-6 w-6" />
       </button>
 
       <a
@@ -41,11 +23,11 @@ export function FloatingActions() {
         )}
         target="_blank"
         rel="noopener noreferrer"
+        title="Chat on WhatsApp (+92 348 4511415)"
         aria-label="Chat on WhatsApp"
-        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#1B7031] hover:bg-[#124C21] text-white shadow-lg text-xs font-semibold transition-colors"
+        className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-xl transition-transform duration-150 hover:-translate-y-0.5"
       >
-        <MessageCircle className="h-4 w-4" />
-        <span>WhatsApp</span>
+        <WhatsAppIcon className="h-6 w-6" />
       </a>
     </div>
   );

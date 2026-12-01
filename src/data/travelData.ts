@@ -21,7 +21,7 @@ export const BUSINESS_INFO = {
   googleReviewCount: 2,
   hoursNote: 'Open until 8:30 PM PKT (call ahead to verify seasonal or Friday hours)',
   licenseNote: 'Listed Licensed Tour Operator — Gilgit-Baltistan Tourism Department',
-  logoUrl: '/assets/aistudio/WhatsApp_Image_2026-12-01_at_3.34.24_PM_1d3a6dea.jpeg',
+  logoUrl: '/assets/aistudio/WhatsApp_Image_2026-12-01_at_3.34.24_PM_b4d1ca00.png',
   mapsQueryUrl:
     'https://www.google.com/maps/search/?api=1&query=CMH+Chowk+Gamba+Skardu+Gilgit-Baltistan+Pakistan',
   mapsEmbedUrl:

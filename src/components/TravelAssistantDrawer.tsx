@@ -1,7 +1,8 @@
 import React, { useRef, useState } from 'react';
-import { Bot, Loader2, MessageCircle, Send, X } from 'lucide-react';
+import { Loader2, Send, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { buildWhatsAppBookingLink } from '../services/flightProvider';
+import { TravelAgentIcon, WhatsAppIcon } from './BrandIcons';
 
 interface ChatMessage {
   id: string;
@@ -117,7 +118,7 @@ export function TravelAssistantDrawer() {
       <div className="flex items-center justify-between px-5 py-4 bg-[#0E1F14] text-white">
         <div className="flex items-center gap-3">
           <span className="h-10 w-10 rounded-full bg-[#8CC63F] text-[#0E1F14] flex items-center justify-center shrink-0">
-            <Bot className="h-5 w-5" />
+            <TravelAgentIcon className="h-5 w-5" />
           </span>
           <div>
             <h2 className="font-display text-base font-bold">V Travel Desk Assistant</h2>
@@ -212,9 +213,9 @@ export function TravelAssistantDrawer() {
             href={buildWhatsAppBookingLink('Assalam-o-Alaikum V Travel & Tours Skardu, I need help planning a trip.')}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-[#0E1F14] hover:text-[#1B7031]"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#0E1F14] hover:text-[#1B7031]"
           >
-            <MessageCircle className="h-3.5 w-3.5 text-[#1B7031]" />
+            <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
             WhatsApp Desk
           </a>
         </div>

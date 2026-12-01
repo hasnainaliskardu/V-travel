@@ -5,11 +5,11 @@ import {
   Check,
   Info,
   Luggage,
-  MessageCircle,
   Plane,
   ShieldCheck,
   SlidersHorizontal,
 } from 'lucide-react';
+import { WhatsAppIcon } from '../components/BrandIcons';
 import { Navbar } from '../components/Navbar';
 import { useApp } from '../context/AppContext';
 import { AIRPORTS, ASSETS, CURRENCIES, type CurrencyCode } from '../data/travelData';
@@ -38,7 +38,7 @@ export function FlightsPage() {
     formatRange,
     currency,
     setCurrency,
-    setAlertsOpen,
+    setAssistantOpen,
   } = useApp();
 
   const [providerStatus, setProviderStatus] = useState<ProviderStatusResponse | null>(null);
@@ -275,10 +275,10 @@ export function FlightsPage() {
           </div>
           <button
             type="button"
-            onClick={() => setAlertsOpen(true)}
+            onClick={() => setAssistantOpen(true)}
             className="px-4 py-2 rounded-full bg-[#0E1F14] text-white text-xs font-semibold hover:bg-[#1B7031] transition-colors shrink-0 cursor-pointer whitespace-nowrap"
           >
-            Skardu Flight Alerts
+            Ask Travel Agent
           </button>
         </div>
 
@@ -456,14 +456,14 @@ export function FlightsPage() {
             </div>
 
             {/* Fuselage Cabin Container */}
-            <div className="rounded-t-[72px] rounded-b-3xl border border-[#D4DFD5] bg-[#F7F9F7] px-4 pt-8 pb-5 space-y-2.5">
+            <div className="rounded-t-[56px] sm:rounded-t-[72px] rounded-b-3xl border border-[#D4DFD5] bg-[#F7F9F7] px-2.5 sm:px-4 pt-7 sm:pt-8 pb-5 space-y-2">
               <div className="text-center text-[11px] font-semibold uppercase tracking-wider text-[#4A5D50] pb-2">
                 Cockpit · Karakoram Scenic Side (A / F)
               </div>
 
               {CABIN_ROWS.map((r) => (
-                <div key={r.row} className="flex items-center justify-between gap-1.5">
-                  <div className="flex gap-1.5">
+                <div key={r.row} className="flex items-center justify-between gap-1">
+                  <div className="flex gap-1 sm:gap-1.5">
                     {r.seats.slice(0, r.seats.length / 2).map((seat) => {
                       const isPicked = selectedSeats.includes(seat);
                       const isFront = r.row <= 3;
@@ -472,7 +472,7 @@ export function FlightsPage() {
                           key={seat}
                           type="button"
                           onClick={() => toggleSeat(seat)}
-                          className={`h-9 w-9 rounded-lg text-xs font-mono-tabular font-semibold transition-colors cursor-pointer border ${
+                          className={`h-8 w-8 sm:h-9 sm:w-9 rounded-lg text-[11px] sm:text-xs font-mono-tabular font-semibold transition-colors cursor-pointer border ${
                             isPicked
                               ? 'bg-[#0E1F14] text-white border-[#0E1F14]'
                               : isFront
@@ -486,11 +486,11 @@ export function FlightsPage() {
                     })}
                   </div>
 
-                  <span className="text-[11px] font-mono-tabular text-[#4A5D50] px-1">
+                  <span className="text-[11px] font-mono-tabular text-[#4A5D50] px-0.5 sm:px-1">
                     {r.row}
                   </span>
 
-                  <div className="flex gap-1.5">
+                  <div className="flex gap-1 sm:gap-1.5">
                     {r.seats.slice(r.seats.length / 2).map((seat) => {
                       const isPicked = selectedSeats.includes(seat);
                       const isFront = r.row <= 3;
@@ -499,7 +499,7 @@ export function FlightsPage() {
                           key={seat}
                           type="button"
                           onClick={() => toggleSeat(seat)}
-                          className={`h-9 w-9 rounded-lg text-xs font-mono-tabular font-semibold transition-colors cursor-pointer border ${
+                          className={`h-8 w-8 sm:h-9 sm:w-9 rounded-lg text-[11px] sm:text-xs font-mono-tabular font-semibold transition-colors cursor-pointer border ${
                             isPicked
                               ? 'bg-[#0E1F14] text-white border-[#0E1F14]'
                               : isFront
@@ -614,7 +614,7 @@ export function FlightsPage() {
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full border border-[#1B7031] text-[#1B7031] hover:bg-[#E9F5D8] text-xs font-semibold transition-colors"
               >
-                <MessageCircle className="h-4 w-4" />
+                <WhatsAppIcon className="h-4 w-4" />
                 Verify Instantly on WhatsApp
               </a>
             </div>

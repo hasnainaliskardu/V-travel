@@ -47,27 +47,22 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-[#0E1F14] text-white border-t border-white/10">
+    <footer className="bg-[#0E1F14] text-white border-t border-white/10 pb-16 sm:pb-8">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white p-1.5 overflow-hidden shrink-0">
+            <div className="space-y-2.5">
+              <span className="inline-flex items-center rounded-2xl bg-white px-4 py-2 shadow-sm">
                 <img
                   src={BUSINESS_INFO.logoUrl}
                   alt="V Travel & Tours Skardu official logo"
-                  className="h-full w-full object-contain"
+                  className="h-10 w-auto object-contain"
                 />
               </span>
-              <div>
-                <p className="font-display text-lg font-bold tracking-tight text-white">
-                  {BUSINESS_INFO.name}
-                </p>
-                <p className="text-xs text-[#8CC63F] font-medium">
-                  {BUSINESS_INFO.licenseNote}
-                </p>
-              </div>
+              <p className="text-xs text-[#8CC63F] font-medium">
+                {BUSINESS_INFO.licenseNote}
+              </p>
             </div>
             <p className="text-sm text-white/75 leading-relaxed max-w-sm">
               Your local airline ticketing desk and licensed Gilgit-Baltistan tour operator at CMH

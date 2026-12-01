@@ -6,10 +6,10 @@ import {
   Facebook,
   Loader2,
   MapPin,
-  MessageCircle,
   Phone,
   Send,
 } from 'lucide-react';
+import { WhatsAppIcon } from '../components/BrandIcons';
 import { Navbar } from '../components/Navbar';
 import { BUSINESS_INFO } from '../data/travelData';
 import { buildWhatsAppBookingLink, submitContactInquiry } from '../services/flightProvider';
@@ -121,7 +121,7 @@ export function ContactPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1B7031] hover:bg-[#124C21] text-white text-xs font-semibold transition-colors"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <WhatsAppIcon className="h-4 w-4" />
                   Chat on WhatsApp
                 </a>
                 <a
@@ -197,7 +197,7 @@ export function ContactPage() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1B7031] text-white text-xs font-semibold"
                   >
-                    <MessageCircle className="h-3.5 w-3.5" />
+                    <WhatsAppIcon className="h-4 w-4" />
                     Follow up on WhatsApp
                   </a>
                 </div>

@@ -86,11 +86,11 @@ export function AboutPage() {
                 className="w-full h-80 sm:h-96 object-cover"
               />
               <div className="p-6 space-y-3">
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <img
                     src={BUSINESS_INFO.logoUrl}
                     alt="V Travel Skardu emblem"
-                    className="h-12 w-12 object-contain rounded-lg border border-[#E2EAE3] p-1"
+                    className="h-11 w-auto object-contain rounded-lg border border-[#E2EAE3] px-2.5 py-1 bg-white"
                   />
                   <div>
                     <p className="font-display text-base font-bold text-[#0E1F14]">
