@@ -59,16 +59,19 @@ export function TravelAssistantDrawer() {
             .map((m) => ({ role: m.role, text: m.text })),
         }),
       });
-      const data = (await res.json()) as { reply?: string; error?: string };
-      if (!res.ok || !data.reply) {
+      const ct = res.headers.get('content-type') || '';
+      const data = ct.includes('application/json')
+        ? ((await res.json()) as { reply?: string; error?: string })
+        : null;
+      if (!res.ok || !data?.reply) {
         setMessages((prev) => [
           ...prev,
           {
             id: `e-${Date.now()}`,
             role: 'assistant',
             text:
-              data.error ||
-              'Unable to connect to the AI assistant right now. You can submit a booking request or message our Skardu desk directly on WhatsApp.',
+              data?.error ||
+              'The AI assistant API is not connected on this deployment yet. You can submit a Booking Request or message our Skardu desk directly on WhatsApp (+92 348 4511415).',
             isError: true,
           },
         ]);
